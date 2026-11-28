@@ -1,4 +1,4 @@
-**English** · [Português (Brasil)](README.pt-BR.md)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
 # ai-bots-list
 
@@ -17,6 +17,8 @@ rule. The checker runs locally with the Python standard library only.
 - [Usage](#usage)
 - [FAQ](#faq)
 - [Limitations](#limitations)
+- [Learn more](#learn-more)
+- [Related repositories](#related-repositories)
 - [Contributing](#contributing)
 - [Author](#author)
 - [License](#license)
@@ -122,6 +124,24 @@ Simple robots.txt parsing: it handles `Disallow`/`Allow` by path prefix
 and does not handle wildcards (`*`) or the end-of-string `$` the way the
 full protocol does. For robots.txt files with complex rules, check the
 result by hand.
+
+## Learn more
+
+These pages explain the subject in more depth. They are written in Brazilian Portuguese.
+
+- [Como saber se as IAs conseguem ler o seu site](https://lucasferrazseo.com/blog/presenca-digital/como-saber-se-as-ias-leem-seu-site/) (article on the Lucas Ferraz SEO blog): how to check whether AI systems can read a site, robots.txt included.
+- [Como identificar crawlers de IA no log do servidor](https://lucasferraz.com/blog/crawlers-de-ia-no-log-do-servidor/) (article on lucasferraz.com): how to spot GPTBot and other AI crawlers in server logs.
+- [Verificador de robots.txt para bots de IA](https://lucasferrazseo.com/ferramentas/verificador-de-robots-txt-para-ia/) (free online tool, Lucas Ferraz SEO): the same check in the browser, without installing anything.
+
+## Related repositories
+
+Other open source repositories by the same author:
+
+- [ai-crawler-log-parser](https://github.com/LucasFerrazSEO/ai-crawler-log-parser): CLI that classifies server log hits by known AI bot (GPTBot, ClaudeBot, PerplexityBot and others).
+- [llms-txt-lint](https://github.com/LucasFerrazSEO/llms-txt-lint): CLI that validates the structure of an llms.txt file.
+- [ai-readiness-check](https://github.com/LucasFerrazSEO/ai-readiness-check): CLI that scores a site's technical readiness for AI search (llms.txt, AI bots in robots.txt, entity schema).
+- [page-to-ai-markdown](https://github.com/LucasFerrazSEO/page-to-ai-markdown): CLI that turns a URL into the clean markdown an AI crawler reads without JavaScript.
+- [anti-citation-directives-check](https://github.com/LucasFerrazSEO/anti-citation-directives-check): CLI that scans HTML for nosnippet, max-snippet:0, noarchive and data-nosnippet.
 
 ## Contributing
 
