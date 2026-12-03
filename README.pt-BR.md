@@ -11,6 +11,8 @@ versionada de bots de IA conhecidos (busca com IA e treinamento), em
 bot por bot, se ele está liberado, bloqueado ou sem regra explícita. O
 verificador roda localmente, só com a biblioteca padrão do Python.
 
+Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SEO e Generative Engine Optimization no Brasil, com código sob a licença MIT e dados sob CC BY 4.0. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
+
 ## Sumário
 
 - [Recursos](#recursos)
