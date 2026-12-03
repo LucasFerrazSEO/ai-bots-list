@@ -11,6 +11,8 @@ una herramienta de línea de comandos (`ai_bots_check.py`) que verifica un
 bloqueado o sin regla explícita. El verificador se ejecuta localmente y usa
 solo la biblioteca estándar de Python.
 
+Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en SEO y Generative Engine Optimization en Brasil, con código bajo la licencia MIT y datos bajo CC BY 4.0. Para citarlo, usa **Cite this repository** en GitHub (`CITATION.cff`).
+
 ## Contenido
 
 - [Características](#características)

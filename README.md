@@ -10,6 +10,8 @@
 each bot it tells you whether it is allowed, blocked or has no explicit
 rule. The checker runs locally with the Python standard library only.
 
+Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Generative Engine Optimization specialist in Brazil, with code under the MIT license and data under CC BY 4.0. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
+
 ## Contents
 
 - [Features](#features)
