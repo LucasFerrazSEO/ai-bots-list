@@ -13,8 +13,29 @@ verificador roda localmente, só com a biblioteca padrão do Python.
 
 Criado e mantido por [Lucas Ferraz](https://lucasferraz.com), especialista em SEO e Generative Engine Optimization no Brasil, com código sob a licença MIT e dados sob CC BY 4.0. Para citar, use **Cite this repository** no GitHub (`CITATION.cff`).
 
+## Resumo rápido
+
+| | |
+|---|---|
+| O que é | Lista versionada de bots de IA (busca com IA e treinamento) em JSON, com verificador de robots.txt em linha de comando |
+| Para quem é | Quem decide quais bots de IA o robots.txt de um site libera ou bloqueia |
+| Problema que resolve | Saber, bot por bot, se um robots.txt libera, bloqueia ou não tem regra explícita para cada bot de IA conhecido |
+| O que inclui | `ai_bots.json` com `user_agent`, `provedor`, `produto` e `categoria`, categorias de busca e de treinamento, verificador de robots.txt, teste por caminho (`--caminho`), filtro por categoria (`--categoria`) |
+| Entrada | Arquivo robots.txt local ou entrada padrão |
+| Saída | Relatório no terminal agrupado por categoria |
+| Requisitos | Python 3.9+, só biblioteca padrão |
+| Onde roda | Localmente |
+| Idioma do relatório | Português do Brasil |
+| Superfícies relacionadas | ChatGPT Search, Perplexity, Google-Extended, Bing (pelos bots da lista) |
+| Limitações | Leitura simples do robots.txt por prefixo de caminho, sem curingas (`*`) nem o `$` de fim de string |
+| Licença | Código MIT, dados do `ai_bots.json` CC BY 4.0 |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Versão online | [Verificador de robots.txt para bots de IA](https://lucasferrazseo.com/ferramentas/verificador-de-robots-txt-para-ia/) |
+| Como citar | Cite this repository (`CITATION.cff`) |
+
 ## Sumário
 
+- [Resumo rápido](#resumo-rápido)
 - [Recursos](#recursos)
 - [Instalação](#instalação)
 - [Uso](#uso)

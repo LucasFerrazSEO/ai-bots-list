@@ -12,8 +12,29 @@ rule. The checker runs locally with the Python standard library only.
 
 Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Generative Engine Optimization specialist in Brazil, with code under the MIT license and data under CC BY 4.0. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
 
+## At a glance
+
+| | |
+|---|---|
+| What it is | Versioned list of AI bots (AI search and training) in JSON, with a command-line robots.txt checker |
+| Who it is for | People who decide which AI bots a site's robots.txt allows or blocks |
+| Problem it solves | Knowing, bot by bot, whether a robots.txt allows, blocks or has no explicit rule for each known AI bot |
+| What it includes | `ai_bots.json` with `user_agent`, `provedor`, `produto` and `categoria`, search and training categories, robots.txt checker, path test (`--caminho`), category filter (`--categoria`) |
+| Input | Local robots.txt file or standard input |
+| Output | Terminal report grouped by category |
+| Requirements | Python 3.9+, standard library only |
+| Runs on | Locally |
+| Report language | Brazilian Portuguese |
+| Related surfaces | ChatGPT Search, Perplexity, Google-Extended, Bing (through the bots in the list) |
+| Limitations | Simple robots.txt parsing by path prefix, without wildcards (`*`) or the end-of-string `$` |
+| License | Code MIT, data in `ai_bots.json` CC BY 4.0 |
+| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Online version | [Verificador de robots.txt para bots de IA](https://lucasferrazseo.com/ferramentas/verificador-de-robots-txt-para-ia/) (in Brazilian Portuguese) |
+| How to cite | Cite this repository (`CITATION.cff`) |
+
 ## Contents
 
+- [At a glance](#at-a-glance)
 - [Features](#features)
 - [Installation](#installation)
 - [Usage](#usage)
