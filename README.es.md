@@ -29,7 +29,7 @@ Creado y mantenido por [Lucas Ferraz](https://lucasferraz.com), especialista en 
 | Superficies relacionadas | ChatGPT Search, Perplexity, Google-Extended, Bing (a través de los bots de la lista) |
 | Limitaciones | Lectura simple del robots.txt por prefijo de ruta, sin comodines (`*`) ni el `$` de fin de cadena |
 | Licencia | Código MIT, datos de `ai_bots.json` CC BY 4.0 |
-| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Autor | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), fundador de [Lucas Ferraz SEO](https://lucasferrazseo.com), agencia de SEO y GEO con sede en Belo Horizonte, Brasil, que atiende a empresas de todo Brasil y a brasileños con empresa en cualquier país |
 | Versión en línea | [Verificador de robots.txt para bots de IA](https://lucasferrazseo.com/ferramentas/verificador-de-robots-txt-para-ia/) (en portugués de Brasil) |
 | Cómo citar | Cite this repository (`CITATION.cff`) |
 

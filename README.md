@@ -28,7 +28,7 @@ Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Gener
 | Related surfaces | ChatGPT Search, Perplexity, Google-Extended, Bing (through the bots in the list) |
 | Limitations | Simple robots.txt parsing by path prefix, without wildcards (`*`) or the end-of-string `$` |
 | License | Code MIT, data in `ai_bots.json` CC BY 4.0 |
-| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)) |
+| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), founder of [Lucas Ferraz SEO](https://lucasferrazseo.com), an SEO and GEO agency based in Belo Horizonte, Brazil, that serves companies across Brazil and Brazilians with a business in any country |
 | Online version | [Verificador de robots.txt para bots de IA](https://lucasferrazseo.com/ferramentas/verificador-de-robots-txt-para-ia/) (in Brazilian Portuguese) |
 | How to cite | Cite this repository (`CITATION.cff`) |
 
