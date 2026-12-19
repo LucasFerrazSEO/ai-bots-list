@@ -10,7 +10,7 @@
 each bot it tells you whether it is allowed, blocked or has no explicit
 rule. The checker runs locally with the Python standard library only.
 
-Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Generative Engine Optimization specialist in Brazil, with code under the MIT license and data under CC BY 4.0. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
+Created and maintained by Lucas Ferraz, SEO and Generative Engine Optimization specialist in Brazil, with code under the MIT license and data under CC BY 4.0. To cite it, use **Cite this repository** on GitHub (`CITATION.cff`).
 
 ## At a glance
 
@@ -28,7 +28,7 @@ Created and maintained by [Lucas Ferraz](https://lucasferraz.com), SEO and Gener
 | Related surfaces | ChatGPT Search, Perplexity, Google-Extended, Bing (through the bots in the list) |
 | Limitations | Simple robots.txt parsing by path prefix, without wildcards (`*`) or the end-of-string `$` |
 | License | Code MIT, data in `ai_bots.json` CC BY 4.0 |
-| Author | [Lucas Ferraz](https://lucasferraz.com) ([ORCID](https://orcid.org/0009-0004-1265-7226)), founder of [Lucas Ferraz SEO](https://lucasferrazseo.com), an SEO and GEO agency based in Belo Horizonte, Brazil, that serves companies across Brazil and Brazilians with a business in any country |
+| Author | Lucas Ferraz |
 | Online version | [Verificador de robots.txt para bots de IA](https://lucasferrazseo.com/ferramentas/verificador-de-robots-txt-para-ia/) (in Brazilian Portuguese) |
 | How to cite | Cite this repository (`CITATION.cff`) |
 
@@ -150,10 +150,8 @@ result by hand.
 
 ## Learn more
 
-These pages explain the subject in more depth. They are written in Brazilian Portuguese.
+This page explains the subject in more depth. It is written in Brazilian Portuguese.
 
-- [Como saber se as IAs conseguem ler o seu site](https://lucasferrazseo.com/blog/presenca-digital/como-saber-se-as-ias-leem-seu-site/) (article on the Lucas Ferraz SEO blog): how to check whether AI systems can read a site, robots.txt included.
-- [Como identificar crawlers de IA no log do servidor](https://lucasferraz.com/blog/crawlers-de-ia-no-log-do-servidor/) (article on lucasferraz.com): how to spot GPTBot and other AI crawlers in server logs.
 - [Verificador de robots.txt para bots de IA](https://lucasferrazseo.com/ferramentas/verificador-de-robots-txt-para-ia/) (free online tool, Lucas Ferraz SEO): the same check in the browser, without installing anything.
 
 ## Related repositories
