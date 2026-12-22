@@ -183,6 +183,8 @@ This page explains the subject in more depth. It is written in Brazilian Portugu
 
 ## Related repositories
 
+Inside WordPress, the free plugin [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) shows which pages robots.txt closes to Googlebot and Bingbot, and logs the visits of AI bots.
+
 Other open source repositories by the same author:
 
 - [ai-crawler-log-parser](https://github.com/LucasFerrazSEO/ai-crawler-log-parser): CLI that classifies server log hits by known AI bot (GPTBot, ClaudeBot, PerplexityBot and others).

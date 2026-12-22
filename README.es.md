@@ -186,6 +186,8 @@ Esta página explica el tema con más detalle. Está escrita en portugués de Br
 
 ## Repositorios relacionados
 
+Dentro de WordPress, el plugin gratuito [Facilitated Routines](https://wordpress.org/plugins/facilitated-routines/) muestra qué páginas cierra robots.txt a Googlebot y Bingbot y registra las visitas de los bots de IA.
+
 Otros repositorios de código abierto del mismo autor:
 
 - [ai-crawler-log-parser](https://github.com/LucasFerrazSEO/ai-crawler-log-parser): CLI que clasifica los accesos del log del servidor por bot de IA conocido (GPTBot, ClaudeBot, PerplexityBot y otros).
