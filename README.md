@@ -19,13 +19,13 @@ Created and maintained by Lucas Ferraz, SEO and Generative Engine Optimization s
 | What it is | Versioned list of AI bots (AI search and training) in JSON, with a command-line robots.txt checker |
 | Who it is for | People who decide which AI bots a site's robots.txt allows or blocks |
 | Problem it solves | Knowing, bot by bot, whether a robots.txt allows, blocks or has no explicit rule for each known AI bot |
-| What it includes | `ai_bots.json` with `user_agent`, `provedor`, `produto` and `categoria`, search and training categories, robots.txt checker, path test (`--caminho`), category filter (`--categoria`) |
+| What it includes | `ai_bots.json` with `user_agent`, `provedor`, `produto`, `categoria`, `papel`, `tipo` and `fonte`, search, training and other-purpose categories, robots.txt checker, path test (`--caminho`), category filter (`--categoria`) |
 | Input | Local robots.txt file or standard input |
 | Output | Terminal report grouped by category |
 | Requirements | Python 3.9+, standard library only |
 | Runs on | Locally |
 | Report language | Brazilian Portuguese |
-| Related surfaces | ChatGPT Search, Perplexity, Google-Extended, Bing (through the bots in the list) |
+| Related surfaces | ChatGPT Search, Claude, Perplexity, Bing and Copilot (through the bots in the list) |
 | Limitations | Simple robots.txt parsing by path prefix, without wildcards (`*`) or the end-of-string `$` |
 | License | Code MIT, data in `ai_bots.json` CC BY 4.0 |
 | Author | Lucas Ferraz |
@@ -48,20 +48,38 @@ Created and maintained by Lucas Ferraz, SEO and Generative Engine Optimization s
 
 ## Features
 
-`ai_bots.json` splits the bots into two categories:
+`ai_bots.json` splits the bots into three categories:
 
 - **busca** (search): bots that feed real-time answers from AI assistants
   and AI search engines (retrieval), such as OAI-SearchBot, PerplexityBot,
-  Google-Extended, Bingbot and similar. Allowing them tends to mean
-  showing up in answers; blocking them tends to mean leaving the answer
-  corpus.
+  Bingbot and similar. It includes visits requested by a person, such as
+  ChatGPT-User and MistralAI-User. Allowing them tends to mean showing up
+  in answers; blocking them tends to mean leaving the answer corpus.
 - **treinamento** (training): bots that collect content to train models or
   build open datasets, such as GPTBot, ClaudeBot, CCBot and similar.
   Allowing them tends to mean entering the training corpus of future
   versions.
+- **outros** (other): bots with a purpose of their own, such as checking
+  ads (OAI-AdsBot) or a service hired by the site owner
+  (Google-CloudVertexBot).
 
-Each entry has `user_agent`, `provedor`, `produto` and `categoria`. The
-list is curated by hand and updated when a provider announces or changes
+Each entry has `user_agent`, `provedor`, `produto` and `categoria`, plus:
+
+- `papel` (role): `busca`, `usuario` (visit requested by a person),
+  `treinamento`, `misto` (mixed), `outros` or `nao_confirmado`, when no
+  official page from the operator confirms the bot.
+- `tipo` (type): `robo` for a bot that makes requests, `token` for a name
+  that only works in robots.txt and never shows up in a server log.
+- `fonte` (source): the operator's official page, or `null`.
+
+**Google-Extended and Applebot-Extended are not crawlers.** They are
+robots.txt tokens. According to
+[Google](https://developers.google.com/crawling/docs/google-extended),
+Google-Extended does not affect a site's inclusion in Google Search, so
+blocking it does not remove a site from AI Overviews or AI Mode. Changed
+on 2026-12-22: before that, this list had the token under search.
+
+The list is curated by hand and updated when a provider announces or changes
 a user agent. It is not automated scraping of a third-party source.
 
 ## Installation

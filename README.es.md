@@ -20,13 +20,13 @@ Creado y mantenido por Lucas Ferraz, especialista en SEO y Generative Engine Opt
 | Qué es | Lista versionada de bots de IA (búsqueda con IA y entrenamiento) en JSON, con un verificador de robots.txt en línea de comandos |
 | Para quién es | Quien decide qué bots de IA permite o bloquea el robots.txt de un sitio |
 | Problema que resuelve | Saber, bot por bot, si un robots.txt permite, bloquea o no tiene regla explícita para cada bot de IA conocido |
-| Qué incluye | `ai_bots.json` con `user_agent`, `provedor`, `produto` y `categoria`, categorías de búsqueda y de entrenamiento, verificador de robots.txt, prueba por ruta (`--caminho`), filtro por categoría (`--categoria`) |
+| Qué incluye | `ai_bots.json` con `user_agent`, `provedor`, `produto`, `categoria`, `papel`, `tipo` y `fonte`, categorías de búsqueda, de entrenamiento y de otra finalidad, verificador de robots.txt, prueba por ruta (`--caminho`), filtro por categoría (`--categoria`) |
 | Entrada | Archivo robots.txt local o entrada estándar |
 | Salida | Informe en la terminal agrupado por categoría |
 | Requisitos | Python 3.9+, solo biblioteca estándar |
 | Dónde se ejecuta | Localmente |
 | Idioma del informe | Portugués de Brasil |
-| Superficies relacionadas | ChatGPT Search, Perplexity, Google-Extended, Bing (a través de los bots de la lista) |
+| Superficies relacionadas | ChatGPT Search, Claude, Perplexity, Bing y Copilot (a través de los bots de la lista) |
 | Limitaciones | Lectura simple del robots.txt por prefijo de ruta, sin comodines (`*`) ni el `$` de fin de cadena |
 | Licencia | Código MIT, datos de `ai_bots.json` CC BY 4.0 |
 | Autor | Lucas Ferraz |
@@ -49,20 +49,39 @@ Creado y mantenido por Lucas Ferraz, especialista en SEO y Generative Engine Opt
 
 ## Características
 
-`ai_bots.json` divide los bots en dos categorías:
+`ai_bots.json` divide los bots en tres categorías:
 
 - **busca** (búsqueda): bots que alimentan las respuestas en tiempo real de
   asistentes de IA y motores de búsqueda con IA (recuperación), como
-  OAI-SearchBot, PerplexityBot, Google-Extended, Bingbot y similares.
+  OAI-SearchBot, PerplexityBot, Bingbot y similares. Incluye la visita que
+  pide una persona, como ChatGPT-User y MistralAI-User.
   Permitirlos suele significar aparecer en las respuestas; bloquearlos suele
   significar quedar fuera del corpus de respuestas.
 - **treinamento** (entrenamiento): bots que recopilan contenido para entrenar
   modelos o construir conjuntos de datos abiertos, como GPTBot, ClaudeBot,
   CCBot y similares. Permitirlos suele significar entrar en el corpus de
   entrenamiento de versiones futuras.
+- **outros** (otros): bots con una finalidad propia, como la verificación de
+  anuncios (OAI-AdsBot) o un servicio contratado por el dueño del sitio
+  (Google-CloudVertexBot).
 
-Cada entrada tiene `user_agent`, `provedor`, `produto` y `categoria`. La
-lista se mantiene a mano y se actualiza cuando un proveedor anuncia o cambia
+Cada entrada tiene `user_agent`, `provedor`, `produto` y `categoria`, más:
+
+- `papel` (función): `busca`, `usuario` (visita pedida por una persona),
+  `treinamento`, `misto` (mixto), `outros` o `nao_confirmado`, cuando
+  ninguna página oficial del operador confirma el bot.
+- `tipo`: `robo` para el que hace solicitudes, `token` para el nombre que
+  solo vale en robots.txt y nunca aparece en el log del servidor.
+- `fonte` (fuente): la página oficial del operador, o `null`.
+
+**Google-Extended y Applebot-Extended no son rastreadores.** Son tokens de
+robots.txt. Según
+[Google](https://developers.google.com/crawling/docs/google-extended),
+Google-Extended no afecta la presencia del sitio en la Búsqueda, así que
+bloquear ese token no saca el sitio de AI Overviews ni de AI Mode. Cambio
+del 2026-12-22: antes, esta lista tenía el token en la categoría de búsqueda.
+
+La lista se mantiene a mano y se actualiza cuando un proveedor anuncia o cambia
 un user agent. No es una extracción automatizada de una fuente de terceros.
 
 ## Instalación

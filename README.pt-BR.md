@@ -20,13 +20,13 @@ Criado e mantido por Lucas Ferraz, especialista em SEO e Generative Engine Optim
 | O que é | Lista versionada de bots de IA (busca com IA e treinamento) em JSON, com verificador de robots.txt em linha de comando |
 | Para quem é | Quem decide quais bots de IA o robots.txt de um site libera ou bloqueia |
 | Problema que resolve | Saber, bot por bot, se um robots.txt libera, bloqueia ou não tem regra explícita para cada bot de IA conhecido |
-| O que inclui | `ai_bots.json` com `user_agent`, `provedor`, `produto` e `categoria`, categorias de busca e de treinamento, verificador de robots.txt, teste por caminho (`--caminho`), filtro por categoria (`--categoria`) |
+| O que inclui | `ai_bots.json` com `user_agent`, `provedor`, `produto`, `categoria`, `papel`, `tipo` e `fonte`, categorias de busca, de treinamento e de outra finalidade, verificador de robots.txt, teste por caminho (`--caminho`), filtro por categoria (`--categoria`) |
 | Entrada | Arquivo robots.txt local ou entrada padrão |
 | Saída | Relatório no terminal agrupado por categoria |
 | Requisitos | Python 3.9+, só biblioteca padrão |
 | Onde roda | Localmente |
 | Idioma do relatório | Português do Brasil |
-| Superfícies relacionadas | ChatGPT Search, Perplexity, Google-Extended, Bing (pelos bots da lista) |
+| Superfícies relacionadas | ChatGPT Search, Claude, Perplexity, Bing e Copilot (pelos bots da lista) |
 | Limitações | Leitura simples do robots.txt por prefixo de caminho, sem curingas (`*`) nem o `$` de fim de string |
 | Licença | Código MIT, dados do `ai_bots.json` CC BY 4.0 |
 | Autor | Lucas Ferraz |
@@ -49,18 +49,37 @@ Criado e mantido por Lucas Ferraz, especialista em SEO e Generative Engine Optim
 
 ## Recursos
 
-`ai_bots.json` separa os bots em duas categorias:
+`ai_bots.json` separa os bots em três categorias:
 
 - **busca**: bots que alimentam respostas de assistentes e buscadores com
   IA em tempo real (retrieval), como OAI-SearchBot, PerplexityBot,
-  Google-Extended, Bingbot e afins. Liberar tende a significar aparecer
-  nas respostas; bloquear tende a significar sair do corpus de resposta.
+  Bingbot e afins. Inclui a visita pedida por uma pessoa, como
+  ChatGPT-User e MistralAI-User. Liberar tende a significar aparecer nas
+  respostas; bloquear tende a significar sair do corpus de resposta.
 - **treinamento**: bots que coletam conteúdo para treinar modelos ou
   compor bases abertas, como GPTBot, ClaudeBot, CCBot e afins. Liberar
   tende a significar entrar no corpus de treinamento de versões futuras.
+- **outros**: bots com finalidade própria, como a conferência de anúncios
+  (OAI-AdsBot) ou um serviço contratado pelo dono do site
+  (Google-CloudVertexBot).
 
-Cada entrada leva `user_agent`, `provedor`, `produto` e `categoria`. A
-lista é curadoria manual, atualizada quando um provedor anuncia ou muda um
+Cada entrada leva `user_agent`, `provedor`, `produto` e `categoria`, mais:
+
+- `papel`: `busca`, `usuario` (visita pedida por uma pessoa),
+  `treinamento`, `misto`, `outros` ou `nao_confirmado`, quando nenhuma
+  página oficial do operador confirma o bot.
+- `tipo`: `robo` para o que faz requisições, `token` para o nome que só
+  vale no robots.txt e nunca aparece no log do servidor.
+- `fonte`: a página oficial do operador, ou `null`.
+
+**Google-Extended e Applebot-Extended não são rastreadores.** São tokens
+de robots.txt. Segundo o
+[Google](https://developers.google.com/crawling/docs/google-extended), o
+Google-Extended não afeta a presença do site na Busca, então bloquear esse
+token não tira o site do AI Overviews nem do AI Mode. Mudança de
+2026-12-22: antes, esta lista trazia o token na categoria de busca.
+
+A lista é curadoria manual, atualizada quando um provedor anuncia ou muda um
 user agent. Não é raspagem automática de terceiro.
 
 ## Instalação

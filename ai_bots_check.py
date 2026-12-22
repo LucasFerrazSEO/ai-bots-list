@@ -57,6 +57,7 @@ def parseia_robots(texto: str) -> dict[str, dict[str, list[str]]]:
             if grupo_com_regra:
                 agentes_atuais = []
                 grupo_com_regra = False
+            valor = valor.lower()  # o protocolo não diferencia maiúsculas no User-agent
             agentes_atuais.append(valor)
             blocos.setdefault(valor, {"disallow": [], "allow": []})
         elif campo == "disallow" and agentes_atuais:
@@ -82,8 +83,8 @@ def bloqueado(regras: dict[str, list[str]], caminho: str) -> bool | None:
 
 
 def avalia(bot_ua: str, blocos: dict[str, dict[str, list[str]]], caminho: str) -> str:
-    if bot_ua in blocos:
-        resultado = bloqueado(blocos[bot_ua], caminho)
+    if bot_ua.lower() in blocos:
+        resultado = bloqueado(blocos[bot_ua.lower()], caminho)
         origem = f"bloco próprio ({bot_ua})"
     elif "*" in blocos:
         resultado = bloqueado(blocos["*"], caminho)
@@ -103,8 +104,8 @@ def main() -> None:
     )
     ap.add_argument("robots", help="caminho do robots.txt, ou '-' para ler da entrada padrão")
     ap.add_argument("--caminho", default="/", help="caminho a testar (padrão: /)")
-    ap.add_argument("--categoria", choices=["busca", "treinamento"], default="",
-                     help="filtra por categoria (padrão: mostra as duas)")
+    ap.add_argument("--categoria", choices=["busca", "treinamento", "outros"], default="",
+                     help="filtra por categoria (padrão: mostra todas)")
     ap.add_argument("--bots-json", default=os.path.join(os.path.dirname(__file__), "ai_bots.json"),
                      help="caminho do ai_bots.json (padrão: o deste repositório)")
     args = ap.parse_args()
@@ -118,14 +119,20 @@ def main() -> None:
         bots = [b for b in bots if b["categoria"] == args.categoria]
 
     print(f"\n=== ai-bots-check: {args.robots} (caminho testado: {args.caminho}) ===\n")
-    for categoria, rotulo in (("busca", "BUSCA COM IA"), ("treinamento", "TREINAMENTO E COLETA")):
+    for categoria, rotulo in (("busca", "BUSCA COM IA"), ("treinamento", "TREINAMENTO E COLETA"),
+                              ("outros", "OUTRA FINALIDADE")):
         do_grupo = [b for b in bots if b["categoria"] == categoria]
         if not do_grupo:
             continue
         print(f"-- {rotulo} --")
         for bot in do_grupo:
             status = avalia(bot["user_agent"], blocos, args.caminho)
-            print(f"  {bot['user_agent']:<24} {bot['produto']:<32} {status}")
+            marca = ""
+            if bot.get("tipo") == "token":
+                marca = " [só robots.txt, não faz visita]"
+            elif bot.get("papel") == "nao_confirmado":
+                marca = " [sem página oficial]"
+            print(f"  {bot['user_agent']:<24} {bot['produto']:<32} {status}{marca}")
         print()
 
 
