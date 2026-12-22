@@ -153,6 +153,15 @@ It tends to, but each provider documents separately what it does with a
 block. The tool shows the rule in your robots.txt, it does not guarantee
 how the AI side behaves.
 
+**Do bots with the `usuario` role obey robots.txt?**
+Not always, because a person asked for the visit.
+[OpenAI](https://developers.openai.com/api/docs/bots) (ChatGPT-User) and
+[Exa](https://exa.ai/docs/reference/crawler) (ExaUser) say robots.txt rules
+may not apply. [Perplexity](https://docs.perplexity.ai/guides/bots)
+(Perplexity-User) and
+[Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers)
+(user-triggered fetchers) say theirs generally ignore them.
+
 **Does this work together with `ai-crawler-log-parser`?**
 Yes. Both use the same `ai_bots.json` structure. Once you decide what to
 block or allow here, use

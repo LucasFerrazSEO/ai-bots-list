@@ -155,6 +155,16 @@ Suele ser así, pero cada proveedor documenta por separado qué hace con un
 bloqueo. La herramienta muestra la regla de tu robots.txt; no garantiza cómo
 se comporta el lado de la IA.
 
+**¿Los bots con papel `usuario` obedecen robots.txt?**
+No siempre, porque fue una persona quien pidió la visita.
+[OpenAI](https://developers.openai.com/api/docs/bots) (ChatGPT-User) y
+[Exa](https://exa.ai/docs/reference/crawler) (ExaUser) dicen que las reglas
+de robots.txt pueden no aplicarse.
+[Perplexity](https://docs.perplexity.ai/guides/bots) (Perplexity-User) y
+[Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers)
+(accesos activados por el usuario) dicen que los suyos generalmente ignoran
+esas reglas.
+
 **¿Funciona junto con `ai-crawler-log-parser`?**
 Sí. Ambos usan la misma estructura de `ai_bots.json`. Una vez que decidas aquí
 qué bloquear o permitir, usa
